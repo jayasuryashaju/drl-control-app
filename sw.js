@@ -1,5 +1,5 @@
 // Offline app shell. Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'drl-app-1.0.0';
+const VERSION = 'drl-app-1.0.1';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/headlight.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

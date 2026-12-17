@@ -155,7 +155,7 @@
 
       <h3 class="sec">LED layout</h3>
       <div class="card">
-        <p class="note">The wiring test lights each strip's first LED (bottom-left) white and ramps the rest towards the bottom-right: outer in green, inner in blue. If the white LED is at the bottom-right, switch on that strip's “reversed” setting.</p>
+        <p class="note">Standard wiring is one continuous strip: the outer LEDs run from bottom-left to bottom-right, then the inner LEDs carry on from bottom-right back to bottom-left. The wiring test should light the bottom-left LED of each strip white and ramp up towards the bottom-right (outer green, inner blue). If a strip's white LED is at the bottom-right, flip its “reversed” switch.</p>
         <div class="duo">
           <button class="btn accent" id="testBtn" type="button">Run wiring test</button>
           <button class="btn" id="testOff" type="button">Stop test</button>
@@ -171,8 +171,8 @@
       </div>
       <div class="list">
         <label class="li"><span><b>Outer strip first on the wire</b><small>Only matters when both strips share one data pin</small></span><span class="sw-t"><input type="checkbox" id="of"><i></i></span></label>
-        <label class="li"><span><b>Outer strip reversed</b><small>Wired from the bottom-right</small></span><span class="sw-t"><input type="checkbox" id="ro"><i></i></span></label>
-        <label class="li"><span><b>Inner strip reversed</b><small>Wired from the bottom-right</small></span><span class="sw-t"><input type="checkbox" id="ri"><i></i></span></label>
+        <label class="li"><span><b>Outer strip reversed</b><small>On: the outer LEDs start at the bottom-right</small></span><span class="sw-t"><input type="checkbox" id="ro"><i></i></span></label>
+        <label class="li"><span><b>Inner strip reversed</b><small>On: the inner LEDs start at the bottom-right. Standard for the continuous strip</small></span><span class="sw-t"><input type="checkbox" id="ri"><i></i></span></label>
       </div>
 
       <h3 class="sec">Controller</h3>
