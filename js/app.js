@@ -309,16 +309,20 @@ async function runOta(buf, label) {
   if (u8[0] !== 0xE9) return log('That file is not an ESP32 firmware image (.bin).', 'err');
   go('device');
   otaBusy = true; otaCancel = false; otaFail = null; checkUpdate();
+  // a phone that dims its screen or backgrounds the tab drops the Bluetooth link mid-update
+  let wake = null; try { wake = await navigator.wakeLock?.request('screen') } catch { }
   $('otaCancel').hidden = false; $('barWrap').hidden = false; bar(0);
   const t0 = performance.now();
   try {
     await ch.frame.stopNotifications().catch(() => { });
     const r = await request({ ota: 'begin', size: u8.length }, j => j.r === 'ota', 8000);
     if (!r.ok) throw new Error(r.m || 'The controller refused the update');
+    log('Keep this screen open until it finishes.');
     const chunk = r.chunk || 180;
     for (let off = 0; off < u8.length; off += chunk) {
       if (otaCancel) { await send({ ota: 'abort' }); throw new Error('Cancelled. The old firmware is still running.') }
       if (otaFail) throw new Error(otaFail);
+      if (!connected) throw new Error('The Bluetooth link dropped. Keep the screen on and the app in front, then try again. The old firmware is still running.');
       await gatt(() => ch.ota.writeValueWithResponse(u8.subarray(off, Math.min(off + chunk, u8.length))));
       if ((off / chunk) % 8 === 0) {
         const f = off / u8.length, s = (performance.now() - t0) / 1000;
@@ -337,7 +341,7 @@ async function runOta(buf, label) {
   } catch (err) {
     log(err.message, 'err');
     if (connected) await ch.frame.startNotifications().catch(() => { });
-  } finally { otaBusy = false; $('otaCancel').hidden = true; checkUpdate() }
+  } finally { otaBusy = false; $('otaCancel').hidden = true; checkUpdate(); wake?.release().catch(() => { }) }
 }
 
 // ---------- install as an app ----------
