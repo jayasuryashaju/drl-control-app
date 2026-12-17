@@ -31,7 +31,7 @@ const SW = ['#ffffff', '#fff1d6', '#ffd9a0', '#8fdcff', '#00c8ff', '#1f6bff', '#
 const PINS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 21];
 const SCREENS = ['home', 'effects', 'colours', 'startup', 'device'];
 
-let S = { mode: 0, startup: 1, bri: 200, speed: 110, int: 128, ss: 128, c1: '#ffffff', c2: '#00a0ff', c3: '#ff2a00', sc: '#ffffff', mirror: true, rev: false, gc: true, maxmA: 2500, no: 35, ni: 30, po: 4, pi: 4, of: true, ro: false, ri: true, co: 0, name: 'DRL-Headlight', v: '' };
+let S = { mode: 0, startup: 1, bri: 200, speed: 110, int: 128, ss: 128, c1: '#ffffff', c2: '#00a0ff', c3: '#ff2a00', sc: '#ffffff', mirror: true, rev: false, gc: true, maxmA: 2500, no: 35, ni: 30, po: 4, pi: 4, of: true, ro: true, ri: false, co: 0, name: 'DRL-Headlight', v: '' };
 let dev = null, ch = {}, connected = false, authed = false, slot = 'c1', latest = null;
 let otaBusy = false, otaCancel = false, otaFail = null, reconnecting = false, built = '', presetsFor = -1, gotFrame = false;
 
