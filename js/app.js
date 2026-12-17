@@ -19,14 +19,20 @@ const MODES = [
   ['Aurora', 'Colours 1, 2, 3 drifting', 'linear-gradient(90deg,var(--a),var(--b),var(--c),var(--b),var(--a))'], ['Plasma', 'Shifting rainbow clouds', 'linear-gradient(90deg,#f0a,#80f,#0cf,#0f8,#fd0,#f0a)'],
   ['Heartbeat', 'Colour 1 lub-dub', 'linear-gradient(90deg,#000 10%,var(--a) 15%,#000 20%,var(--a) 27%,#000 32%,#000 60%,var(--a) 65%,#000 70%,var(--a) 77%,#000 82%)'], ['Bounce', 'Colour 1 and 2 balls bounce', 'radial-gradient(circle at 25% 50%,var(--a) 4px,transparent 5px),radial-gradient(circle at 70% 50%,var(--b) 4px,transparent 5px),#000'],
   ['Glitter', 'Colour 1 with white glints', 'radial-gradient(circle,#fff 1.5px,transparent 2.5px) 0 0/14px 9px,var(--a)'], ['Candle', 'Soft flicker, size sets depth', 'linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 55%,#000),var(--a),color-mix(in srgb,var(--a) 75%,#000),var(--a))'],
-  ['Stacker', 'Colour 2 blocks stack in colour 1', 'linear-gradient(90deg,var(--a) 30%,#000 30% 38%,var(--b) 38% 46%,#000 46% 80%,var(--a) 80%)'], ['Colour flow', 'Colours 1, 2, 3 flowing', 'linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a))']];
+  ['Stacker', 'Colour 2 blocks stack in colour 1', 'linear-gradient(90deg,var(--a) 30%,#000 30% 38%,var(--b) 38% 46%,#000 46% 80%,var(--a) 80%)'], ['Colour flow', 'Colours 1, 2, 3 flowing', 'linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a))'],
+  // split effects (firmware 1.3+): left side colour 1, right side colour 2
+  ['Split', 'Left and right in their own colour, size softens the join', 'linear-gradient(90deg,var(--a) 50%,var(--b) 50%)'], ['Split breathe', 'Each side breathes in turn', 'linear-gradient(90deg,#000,var(--a) 25%,#000 50%,var(--b) 75%,#000)'],
+  ['Alternate flash', 'Double flash left, then right', 'linear-gradient(90deg,var(--a) 0 10%,#000 10% 14%,var(--a) 14% 24%,#000 24% 50%,var(--b) 50% 60%,#000 60% 64%,var(--b) 64% 74%,#000 74%)'], ['Split comet', 'A comet climbs each side, size sets the tail', 'linear-gradient(90deg,#000,var(--a) 45%,#000 50%,var(--b) 55%,#000)'],
+  ['Split wave', 'Waves run up each side', 'repeating-linear-gradient(90deg,#000,var(--a) 7px,#000 14px),linear-gradient(90deg,transparent 50%,var(--b) 50%)'], ['Colour swap', 'The sides trade colours back and forth', 'linear-gradient(90deg,var(--a),var(--b) 50%,var(--a))']];
+const SPLIT = 24;  // modes from here on give each side its own colour
 const STARTS = [['None', 'Fade straight in'], ['Rise', 'Fills bottom-up, then a flash'], ['Descend', 'Fills top-down, then a flash'], ['Comet fill', 'Two comets, then fill'], ['Rainbow fill', 'Rainbow sweep into colour'], ['Scanner', 'Bouncing eye, then open'], ['Heartbeat', 'Two beats, then on'], ['Sparkle', 'Pixels light at random'], ['Sequential', 'Stepped fill, twice'], ['Ignite', 'Neon-tube flicker on'],
   ['Power charge', 'Three surges, then a flash'], ['Converge', 'Ends and top meet halfway'], ['Deep breath', 'Two slow breaths, then on'], ['Sweep', 'Left to right across, glint back'], ['Glitch', 'Digital noise locks in'], ['Hyperspace', 'Streaks speed up, white-out'], ['Stack', 'Six blocks drop and stack'], ['Laser', 'Beam etches up, down, up'], ['Shockwave', 'Rings burst from the top']];
 const PRESETS = [
   ['DRL white', { mode: 0, c1: '#ffffff' }], ['Ice blue', { mode: 0, c1: '#8fdcff' }], ['Amber', { mode: 0, c1: '#ff9a1f' }],
   ['Blue breathe', { mode: 2, c1: '#1f6bff', speed: 60 }], ['Rainbow flow', { mode: 5, mirror: true, speed: 90, int: 110 }],
   ['Ember', { mode: 11, speed: 120, int: 150 }], ['Starlight', { mode: 10, c1: '#ffffff', c2: '#0a3cff', int: 110 }], ['Red scanner', { mode: 8, c1: '#ff0000', c2: '#000000', speed: 120, int: 70 }],
-  ['Northern lights', { mode: 16, c1: '#00ff8c', c2: '#1f6bff', c3: '#a03cff', speed: 70, int: 90 }, 16], ['Diamond', { mode: 20, c1: '#ffffff', speed: 120, int: 90 }, 20], ['Candlelight', { mode: 21, c1: '#ff8a1f', speed: 90, int: 110 }, 21]];
+  ['Northern lights', { mode: 16, c1: '#00ff8c', c2: '#1f6bff', c3: '#a03cff', speed: 70, int: 90 }, 16], ['Diamond', { mode: 20, c1: '#ffffff', speed: 120, int: 90 }, 20], ['Candlelight', { mode: 21, c1: '#ff8a1f', speed: 90, int: 110 }, 21],
+  ['Ice and fire', { mode: 24, c1: '#00a0ff', c2: '#ff2a00', int: 60 }, 24], ['Police', { mode: 26, c1: '#ff0000', c2: '#0040ff', speed: 140, int: 40 }, 26], ['Twin comets', { mode: 27, c1: '#00ff6a', c2: '#ff2fa0', speed: 110, int: 90 }, 27]];
 const SW = ['#ffffff', '#fff1d6', '#ffd9a0', '#8fdcff', '#00c8ff', '#1f6bff', '#3a2bff', '#7a3cff', '#c03cff', '#ff2fa0', '#ff0040', '#ff0000', '#ff5a00', '#ff9a1f', '#ffd400', '#b6ff00', '#00ff6a', '#00ffc8', '#000000'];
 const PINS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 21];
 const SCREENS = ['home', 'effects', 'colours', 'startup', 'device'];
@@ -181,8 +187,9 @@ function buildStatic() {
   pal.onclick = e => { const c = e.target.dataset.c; if (c) set(slot, c) };
 }
 function buildLists(nm, ns) {
-  const m = $('modes'); m.innerHTML = '';
-  MODES.slice(0, nm).forEach(([n, h, sw], i) => m.append(tile(n, h, sw, S.mode === i, () => set('mode', i))));
+  const m = $('modes'), ms = $('modesSplit'); m.innerHTML = ''; ms.innerHTML = '';
+  MODES.slice(0, nm).forEach(([n, h, sw], i) => (i >= SPLIT ? ms : m).append(tile(n, h, sw, S.mode === i, () => set('mode', i))));
+  $('splitBox').hidden = nm <= SPLIT;
   const s = $('startups'); s.innerHTML = '';
   STARTS.slice(0, ns).forEach(([n, h], i) => s.append(tile(n, h, null, S.startup === i, () => set('startup', i))));
   const p = $('presets'); p.innerHTML = '';
@@ -203,7 +210,8 @@ function syncUI() {
   const nm = Math.min(MODES.length, S.nm || MODES.length), ns = Math.min(STARTS.length, S.ns || STARTS.length);
   const key = nm + '/' + ns;
   if (built !== key) { built = key; buildLists(nm, ns) }
-  [...$('modes').children].forEach((b, i) => b.setAttribute('aria-pressed', S.mode === i));
+  [...$('modes').children, ...$('modesSplit').children].forEach((b, i) => b.setAttribute('aria-pressed', S.mode === i));
+  $('leftCol').value = S.c1; $('rightCol').value = S.c2;
   [...$('startups').children].forEach((b, i) => b.setAttribute('aria-pressed', S.startup === i));
   const fx = MODES[S.mode] || MODES[0], stt = STARTS[S.startup] || STARTS[0];
   $('nowFx').textContent = fx[0]; $('nowFxSw').style.background = fx[2]; $('nowSt').textContent = stt[0];
@@ -211,13 +219,14 @@ function syncUI() {
 
   const slots = $('slots');
   if (!slots.children.length) {
-    for (const [k, n] of [['c1', 'Colour 1'], ['c2', 'Colour 2'], ['c3', 'Colour 3']]) {
+    for (const k of ['c1', 'c2', 'c3']) {
       const d = el('button', 'slot', '<span class="big"></span><b></b><small></small>'); d.type = 'button'; d.dataset.k = k;
-      d.querySelector('b').textContent = n; d.onclick = () => { slot = k; syncUI() }; slots.append(d);
+      d.onclick = () => { slot = k; syncUI() }; slots.append(d);
     }
   }
+  const split = S.mode >= SPLIT, names = { c1: split ? 'Left side' : 'Colour 1', c2: split ? 'Right side' : 'Colour 2', c3: 'Colour 3' };
   for (const d of slots.children) {
-    const k = d.dataset.k; d.setAttribute('aria-pressed', slot === k);
+    const k = d.dataset.k; d.setAttribute('aria-pressed', slot === k); d.querySelector('b').textContent = names[k];
     d.querySelector('.big').style.background = S[k]; d.querySelector('.big').style.setProperty('--glow', S[k] + '88');
     d.querySelector('small').textContent = S[k];
   }
@@ -239,6 +248,9 @@ let lastLayout = '';
 function bindInputs() {
   for (const k of ['bri', 'speed', 'int', 'ss']) $(k).oninput = e => set(k, +e.target.value);
   $('sc').oninput = e => set('sc', e.target.value);
+  $('leftCol').oninput = e => set('c1', e.target.value);
+  $('rightCol').oninput = e => set('c2', e.target.value);
+  $('swapSides').onclick = () => setMany({ c1: S.c2, c2: S.c1 });
   for (const k of ['mirror', 'rev', 'of', 'ro', 'ri', 'gc']) $(k).onchange = e => set(k, e.target.checked);
   for (const k of ['po', 'pi', 'co']) $(k).onchange = e => set(k, +e.target.value);
   for (const k of ['no', 'ni', 'maxmA']) $(k).onchange = e => { const v = +e.target.value; if (v >= (k === 'maxmA' ? 0 : 1)) set(k, v); else syncUI() };

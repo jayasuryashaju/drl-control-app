@@ -102,6 +102,15 @@
     <section class="screen" data-screen="effects" aria-labelledby="h-fx">
       <header class="sh"><h2 id="h-fx">Effects</h2><p id="modeHint">Plays after the power-on sequence.</p></header>
       <div class="tiles" id="modes"></div>
+      <div id="splitBox" hidden>
+        <h3 class="sec">Left and right colours</h3>
+        <div class="tiles" id="modesSplit"></div>
+        <div class="card sides">
+          <label class="colrow"><span class="dot-in side-l"><input type="color" id="leftCol"></span><span><b>Left side</b><small>Colour 1, as seen from the front</small></span></label>
+          <label class="colrow"><span class="dot-in side-r"><input type="color" id="rightCol"></span><span><b>Right side</b><small>Colour 2</small></span></label>
+          <button class="btn block" id="swapSides" type="button">Swap left and right</button>
+        </div>
+      </div>
       <h3 class="sec">Motion</h3>
       <div class="card">
         <div class="slhead"><label for="speed">Speed</label><output id="speedO"></output></div>
