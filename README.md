@@ -34,4 +34,7 @@ Then open http://localhost:8766 (Web Bluetooth works on `localhost` and on HTTPS
 
 ## Deploy
 
-Render deploys `main` automatically: push and the site updates in about a minute.
+The Render site (`drl-control`, from `render.yaml`) was created from the public repo URL, so Render
+doesn't see pushes on its own. After pushing, open the site in the Render dashboard and choose
+**Manual Deploy → Deploy latest commit**. To make it automatic, connect your GitHub account in Render
+(the service's *Settings → Repository*) and it will redeploy on every push to `main`.
