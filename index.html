@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Control your motorcycle's WS2812B headlight DRL over Bluetooth: running effects, colours, power-on animations and wireless firmware updates.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DRL Control">
+<meta property="og:title" content="DRL Control">
+<meta property="og:description" content="Bluetooth control for a 390 Adventure headlight DRL.">
+<meta property="og:image" content="icons/icon-512.png">
+<title>DRL Control</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><polygon points="19.0,3.0 25.7,9.8 25.9,11.3 25.5,26.1 23.7,28.7 19.9,29.0 18.4,27.6 13.6,27.6 12.1,29.0 8.3,28.7 6.5,26.1 6.1,11.3 6.3,9.8 13.0,3.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="9.4,26.4 6.8,12.2 8.6,12.1 11.5,26.8" fill="#fff" stroke="none"/><polygon points="7.7,9.3 13.2,7.4 12.9,8.5 8.8,10.5" fill="#fff" stroke="none"/><polygon points="22.6,26.4 25.2,12.2 23.4,12.1 20.5,26.8" fill="#fff" stroke="none"/><polygon points="24.3,9.3 18.8,7.4 19.1,8.5 23.2,10.5" fill="#fff" stroke="none"/><circle cx="16" cy="11.90" r="3.06" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-ride" viewBox="0 0 24 24"><path d="M10 5.5a6.5 6.5 0 0 0 0 13z"/><path d="M13.5 7.5 21 5.5M13.5 12H21M13.5 16.5 21 18.5"/></symbol>
+  <symbol id="i-fx" viewBox="0 0 24 24"><path d="M10.5 3.5 12 9l5.5 1.5L12 12l-1.5 5.5L9 12l-5.5-1.5L9 9z"/><path d="M18 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+  <symbol id="i-col" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="4.5"/><circle cx="15.5" cy="9" r="4.5"/><circle cx="12" cy="15.5" r="4.5"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M6.6 6.9a7.5 7.5 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-dev" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7.5l10 9-5 4.5v-18l5 4.5-10 9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="app" id="app" data-screen="home">
+  <aside class="side">
+    <div class="brand">
+      <svg class="logo"><use href="#i-logo"/></svg>
+      <div><b>DRL Control</b><small>390 Adventure headlight</small></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <button data-s="home" aria-current="page"><span class="ico"><svg><use href="#i-ride"/></svg></span><span>Ride</span></button>
+      <button data-s="effects"><span class="ico"><svg><use href="#i-fx"/></svg></span><span>Effects</span></button>
+      <button data-s="colours"><span class="ico"><svg><use href="#i-col"/></svg></span><span>Colours</span></button>
+      <button data-s="startup"><span class="ico"><svg><use href="#i-start"/></svg></span><span>Power-on</span></button>
+      <button data-s="device"><span class="ico"><svg><use href="#i-dev"/></svg><i class="badge" id="navBadge" hidden></i></span><span>Device</span></button>
+    </nav>
+    <div class="devcard">
+      <small>Controller</small>
+      <b id="dcName">Not connected</b>
+      <span id="dcSub">ESP32-C3 · Bluetooth LE</span>
+      <button class="btn block" id="installSide" hidden><svg><use href="#i-dl"/></svg>Install app</button>
+    </div>
+  </aside>
+
+  <header class="appbar">
+    <svg class="logo"><use href="#i-logo"/></svg>
+    <div class="ab-title"><b id="abName">DRL Control</b><small id="abSub">Not connected</small></div>
+    <button class="conn" id="connect" type="button"><i></i><svg><use href="#i-bt"/></svg><span id="connTxt">Connect</span></button>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Headlight preview">
+    <canvas id="lamp" role="img" aria-label="Live preview of the headlight LEDs"></canvas>
+    <div class="tag" id="tag"><i></i><span>Preview</span></div>
+    <div class="now-big" aria-hidden="true"><small id="nbLabel">Running effect</small><b id="nbName">Solid</b></div>
+  </section>
+
+  <main class="screens" id="screens">
+    <div class="offline" id="offline">
+      <div><b>Connect to your headlight</b><small id="offSub">Turn on the bike, then tap Connect. Changes go straight to the DRL.</small></div>
+      <button class="btn accent" id="offConnect" type="button"><svg><use href="#i-bt"/></svg>Connect</button>
+    </div>
+    <div class="banner warn" id="noBt" hidden>This browser can't use Bluetooth. Use Chrome or Edge on Android, Windows, macOS or ChromeOS. On iPhone, open this page in the Bluefy browser.</div>
+    <div class="banner up" id="upBanner" hidden><span id="upTxt"></span><button class="btn accent sm" id="upGo" type="button">Update</button></div>
+
+    <fieldset id="ctl" disabled>
+    <section class="screen on" data-screen="home" aria-labelledby="h-home">
+      <h2 id="h-home" class="sr">Ride</h2>
+      <div class="card">
+        <div class="slhead"><label for="bri"><svg><use href="#i-sun"/></svg>Brightness</label><output id="briO">78%</output></div>
+        <input type="range" id="bri" min="0" max="255" value="200">
+        <div class="duo">
+          <button class="btn accent" id="playBtn" type="button"><svg><use href="#i-play"/></svg>Play power-on</button>
+          <button class="btn" id="saveBtn" type="button"><svg><use href="#i-save"/></svg>Save as default</button>
+        </div>
+      </div>
+      <div class="now">
+        <button class="nowcard" data-go="effects" type="button"><small>Running effect</small><b id="nowFx">Solid</b><span class="sw" id="nowFxSw"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+        <button class="nowcard" data-go="startup" type="button"><small>Power-on</small><b id="nowSt">Rise</b><span class="sw st" id="nowStSw"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      </div>
+      <h3 class="sec">Quick looks</h3>
+      <div class="looks" id="presets"></div>
+    </section>
+
+    <section class="screen" data-screen="effects" aria-labelledby="h-fx">
+      <header class="sh"><h2 id="h-fx">Effects</h2><p id="modeHint">Plays after the power-on sequence.</p></header>
+      <div class="tiles" id="modes"></div>
+      <h3 class="sec">Motion</h3>
+      <div class="card">
+        <div class="slhead"><label for="speed">Speed</label><output id="speedO"></output></div>
+        <input type="range" id="speed" min="1" max="255">
+        <div class="slhead"><label for="int">Size and density</label><output id="intO"></output></div>
+        <input type="range" id="int" min="1" max="255">
+      </div>
+      <div class="list">
+        <label class="li"><span><b>Mirror left and right</b><small>Both sides run from the bottom ends to the top centre</small></span><span class="sw-t"><input type="checkbox" id="mirror"><i></i></span></label>
+        <label class="li"><span><b>Reverse direction</b><small>Run effects top-down</small></span><span class="sw-t"><input type="checkbox" id="rev"><i></i></span></label>
+        <label class="li"><span><b>Colour correction</b><small>Gamma-corrected colours and smoother fades</small></span><span class="sw-t"><input type="checkbox" id="gc"><i></i></span></label>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="colours" aria-labelledby="h-col">
+      <header class="sh"><h2 id="h-col">Colours</h2><p>Both strips always show the same colour at the same spot. Pick a slot, then a colour.</p></header>
+      <div class="slots" id="slots"></div>
+      <h3 class="sec">Palette</h3>
+      <div class="palette" id="swatches"></div>
+    </section>
+
+    <section class="screen" data-screen="startup" aria-labelledby="h-st">
+      <header class="sh"><h2 id="h-st">Power-on</h2><p>Plays every time the bike or the controller powers on, then fades into the running effect.</p></header>
+      <div class="tiles st" id="startups"></div>
+      <h3 class="sec">Look</h3>
+      <div class="card">
+        <div class="slhead"><label for="ss">Speed</label><output id="ssO"></output></div>
+        <input type="range" id="ss" min="1" max="255">
+        <label class="colrow"><span class="dot-in"><input type="color" id="sc"></span><span><b>Power-on colour</b><small>The colour the sequence builds up to</small></span></label>
+      </div>
+      <button class="btn accent block" id="play2" type="button"><svg><use href="#i-play"/></svg>Play it on the bike</button>
+    </section>
+
+    <section class="screen" data-screen="device" aria-labelledby="h-dev">
+      <header class="sh"><h2 id="h-dev">Device</h2><p id="devSub">35 outer and 30 inner LEDs.</p></header>
+
+      <h3 class="sec">Firmware</h3>
+      <div class="card fw">
+        <div class="fwrow">
+          <div><small>On the controller</small><b id="fwDev">–</b></div>
+          <div><small>Latest</small><b id="fwNew">–</b></div>
+        </div>
+        <div class="bar" id="barWrap" hidden><i id="otaBar"></i></div>
+        <p class="log" id="otaLog">Updates install over Bluetooth. Keep the phone near the bike. If a transfer fails, the old firmware keeps running.</p>
+        <div class="duo">
+          <button class="btn accent" id="otaLatest" type="button" disabled><svg><use href="#i-dl"/></svg>Install latest</button>
+          <label class="btn file"><svg><use href="#i-plus"/></svg>Choose .bin<input type="file" id="otaFile" accept=".bin"></label>
+        </div>
+        <button class="btn ghost block" id="otaCancel" type="button" hidden>Cancel update</button>
+      </div>
+
+      <h3 class="sec">LED layout</h3>
+      <div class="card">
+        <p class="note">The wiring test lights each strip's first LED (bottom-left) white and ramps the rest towards the bottom-right: outer in green, inner in blue. If the white LED is at the bottom-right, switch on that strip's “reversed” setting.</p>
+        <div class="duo">
+          <button class="btn accent" id="testBtn" type="button">Run wiring test</button>
+          <button class="btn" id="testOff" type="button">Stop test</button>
+        </div>
+        <div class="form">
+          <div class="field"><label for="no">Outer LEDs</label><input type="number" id="no" min="1" max="150" inputmode="numeric"></div>
+          <div class="field"><label for="ni">Inner LEDs</label><input type="number" id="ni" min="1" max="150" inputmode="numeric"></div>
+          <div class="field"><label for="po">Outer data pin</label><select id="po"></select></div>
+          <div class="field"><label for="pi">Inner data pin</label><select id="pi"></select></div>
+          <div class="field"><label for="co">Colour order</label><select id="co"><option value="0">GRB (WS2812B)</option><option value="1">RGB</option><option value="2">BRG</option><option value="3">RBG</option><option value="4">GBR</option><option value="5">BGR</option></select></div>
+          <div class="field"><label for="maxmA">Current limit (mA)</label><input type="number" id="maxmA" min="0" max="10000" step="100" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="list">
+        <label class="li"><span><b>Outer strip first on the wire</b><small>Only matters when both strips share one data pin</small></span><span class="sw-t"><input type="checkbox" id="of"><i></i></span></label>
+        <label class="li"><span><b>Outer strip reversed</b><small>Wired from the bottom-right</small></span><span class="sw-t"><input type="checkbox" id="ro"><i></i></span></label>
+        <label class="li"><span><b>Inner strip reversed</b><small>Wired from the bottom-right</small></span><span class="sw-t"><input type="checkbox" id="ri"><i></i></span></label>
+      </div>
+
+      <h3 class="sec">Controller</h3>
+      <div class="card">
+        <div class="form">
+          <div class="field"><label for="name">Bluetooth name</label><input id="name" maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="newpin">New PIN (4–8 digits)</label><input id="newpin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Leave empty to keep"></div>
+        </div>
+        <button class="btn block" id="saveDev" type="button">Save name and PIN</button>
+      </div>
+      <div class="duo end">
+        <button class="btn" id="reboot" type="button">Restart controller</button>
+        <button class="btn danger" id="factory" type="button">Factory reset</button>
+      </div>
+    </section>
+    </fieldset>
+
+    <div class="card install" id="installCard" hidden>
+      <div><b>Install DRL Control</b><small>Opens full-screen like a regular app and works without a connection.</small></div>
+      <button class="btn accent sm" id="installBtn" type="button">Install</button>
+    </div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+</div>
+
+<div class="sheet" id="pinModal" hidden>
+  <form id="pinForm" class="sheet-body">
+    <span class="grab" aria-hidden="true"></span>
+    <h3>Enter PIN</h3>
+    <p>The controller asks for its PIN before it accepts changes. The default is 1234; you can change it under Device.</p>
+    <input id="pinIn" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN">
+    <p class="log err" id="pinErr" role="alert"></p>
+    <div class="duo"><button class="btn" type="button" id="pinCancel">Cancel</button><button class="btn accent" type="submit">Unlock</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/headlight.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
